@@ -170,15 +170,15 @@ function normalize(raw){
   r.male2026Target=num(o['2026 Boys target'])||Math.max(0,r.maleTarget-r.maleBaseline);
   r.female2026Target=num(o['2026 Girls Target'])||Math.max(0,r.femaleTarget-r.femaleBaseline);
   r.total2026Target=num(o['2026 Target'])||r.male2026Target+r.female2026Target;
-  r.newAdmission=r.total-r.totalBaseline; r.remainingBoys=(r.male-r.maleBaseline)-r.male2026Target; r.remainingGirls=(r.female-r.femaleBaseline)-r.female2026Target;
-  r.remainingTotal=r.newAdmission-r.total2026Target; r.maleDiff=r.remainingBoys; r.femaleDiff=r.remainingGirls; r.totalDiff=r.remainingTotal; r.achievement=pct(r.newAdmission,r.total2026Target);
+  r.newAdmission=r.total-r.totalBaseline; r.remainingBoys=r.male2026Target-(r.male-r.maleBaseline); r.remainingGirls=r.female2026Target-(r.female-r.femaleBaseline);
+  r.remainingTotal=r.total2026Target-r.newAdmission; r.maleDiff=-r.remainingBoys; r.femaleDiff=-r.remainingGirls; r.totalDiff=-r.remainingTotal; r.achievement=pct(r.newAdmission,r.total2026Target);
   return r;
 });
 }
 function aggregate(list,field){
  let m=new Map();list.forEach(r=>{let k=r[field]||'Unspecified';if(!m.has(k))m.set(k,{name:k,schools:0,male:0,female:0,other:0,total:0,maleBaseline:0,femaleBaseline:0,totalBaseline:0,maleTarget:0,femaleTarget:0,totalTarget:0,male2026Target:0,female2026Target:0,total2026Target:0,newAdmission:0});
  let a=m.get(k);a.schools++;['male','female','other','total','maleBaseline','femaleBaseline','totalBaseline','maleTarget','femaleTarget','totalTarget','male2026Target','female2026Target','total2026Target','newAdmission'].forEach(x=>a[x]+=Number(r[x])||0);});
- return [...m.values()].map(a=>({...a,maleDiff:(a.male-a.maleBaseline)-a.male2026Target,femaleDiff:(a.female-a.femaleBaseline)-a.female2026Target,totalDiff:a.newAdmission-a.total2026Target,remainingBoys:(a.male-a.maleBaseline)-a.male2026Target,remainingGirls:(a.female-a.femaleBaseline)-a.female2026Target,remainingTotal:a.newAdmission-a.total2026Target,achievement:pct(a.newAdmission,a.total2026Target)}));
+ return [...m.values()].map(a=>({...a,maleDiff:(a.male-a.maleBaseline)-a.male2026Target,femaleDiff:(a.female-a.femaleBaseline)-a.female2026Target,totalDiff:a.newAdmission-a.total2026Target,remainingBoys:a.male2026Target-(a.male-a.maleBaseline),remainingGirls:a.female2026Target-(a.female-a.femaleBaseline),remainingTotal:a.total2026Target-a.newAdmission,achievement:pct(a.newAdmission,a.total2026Target)}));
 }
 function filtered(){let s=document.getElementById('search').value.toLowerCase(),t=document.getElementById('tehsilFilter').value,w=document.getElementById('wingFilter').value,m=document.getElementById('markazFilter').value;return rows.filter(r=>(!s||[r.school,r.markaz,r.tehsil,r.emis].some(x=>String(x).toLowerCase().includes(s)))&&(!t||r.tehsil===t)&&(!w||r.wing===w)&&(!m||r.markaz===m))}
 function renderCards(){
@@ -187,9 +187,9 @@ function renderCards(){
    z.schools++; z.male+=r.male; z.female+=r.female; z.total+=r.total; z.target2026+=r.total2026Target; z.newAdmission+=r.newAdmission;
    return z;
  },{schools:0,male:0,female:0,total:0,target2026:0,newAdmission:0});
- const ach=pct(a.newAdmission,a.target2026), remaining=a.newAdmission-a.target2026;
+ const ach=pct(a.newAdmission,a.target2026), remaining=a.target2026-a.newAdmission;
  const cards=[['Schools',a.schools],['Boys Current',a.male],['Girls Current',a.female],['Total Current',a.total],['2026 Target',a.target2026],['New Admission 2026',a.newAdmission],['2026 Achievement',ach.toFixed(1)+'%'],['Remaining 2026 Target',remaining]];
- document.getElementById('cards').innerHTML=cards.map(x=>`<div class="card"><div class="label">${x[0]}</div><div class="num ${x[0].includes('Remaining')?cls(Number(x[1])):''}">${typeof x[1]==='number'&&!x[0].includes('Achievement')?fmt(x[1]):x[1]}</div></div>`).join('');
+ document.getElementById('cards').innerHTML=cards.map(x=>`<div class="card"><div class="label">${x[0]}</div><div class="num ${x[0].includes('Remaining')?cls(-Number(x[1])):''}">${typeof x[1]==='number'&&!x[0].includes('Achievement')?fmt(x[1]):x[1]}</div></div>`).join('');
 }
 const schoolHeaders=['S.No.','School','EMIS','Tehsil','Markaz','Wing','Boys Baseline','Boys Current','Boys Target','2026 Boys Target','Girls Baseline','Girls Current','Girls Target','2026 Girls Target','Total Baseline','2026 Target','Total Target','Total Current','New Admission 2026','2026 Target Achievement %'];
 function schoolTable(list){return{headers:schoolHeaders,data:list.map((r,i)=>[i+1,r.school,r.emis,r.tehsil,r.markaz,r.wing,r.maleBaseline,r.male,r.maleTarget,r.male2026Target,r.femaleBaseline,r.female,r.femaleTarget,r.female2026Target,r.totalBaseline,r.total2026Target,r.totalTarget,r.total,r.newAdmission,Math.round(r.achievement*100)/100+'%'])}}
@@ -226,7 +226,7 @@ function render(){
  limitBox.style.display=showLimit?'block':'none';
  limitBox.title=currentView==='highSchools'?'High Performing Schools — show':currentView==='lowSchools'?'Low Performing Schools — show':'School Wise — show';
  renderCards();let td=tableData();document.getElementById('thead').innerHTML='<tr>'+td.headers.map(h=>`<th>${h}</th>`).join('')+'</tr>';
- document.getElementById('tbody').innerHTML=td.data.map(r=>'<tr>'+r.map((v,i)=>`<td class="${(td.headers[i]||'').includes('Remaining')?cls(Number(v)):''}">${typeof v==='number'?fmt(v):v}</td>`).join('')+'</tr>').join('');
+ document.getElementById('tbody').innerHTML=td.data.map(r=>'<tr>'+r.map((v,i)=>`<td class="${(td.headers[i]||'').includes('Remaining')?cls(-Number(v)):''}">${typeof v==='number'?fmt(v):v}</td>`).join('')+'</tr>').join('');
 document.querySelectorAll('#tbody td:not(:first-child), #thead th:not(:first-child)').forEach(el=>{el.style.setProperty('text-align','center','important');el.style.setProperty('vertical-align','middle','important');});
 }
 function fillFilters(){let ts=[...new Set(rows.map(r=>r.tehsil).filter(Boolean))].sort(),ws=[...new Set(rows.map(r=>r.wing).filter(Boolean))].sort(),ms=[...new Set(rows.map(r=>r.markaz).filter(Boolean))].sort();document.getElementById('tehsilFilter').innerHTML='<option value="">All Tehsils</option>'+ts.map(x=>`<option value="${x}">${x}</option>`).join('');document.getElementById('wingFilter').innerHTML='<option value="">All Wings</option>'+ws.map(x=>`<option value="${x}">${x}</option>`).join('');document.getElementById('markazFilter').innerHTML='<option value="">All Markaz</option>'+ms.map(x=>`<option value="${x}">${x}</option>`).join('')}
@@ -297,7 +297,7 @@ function exportPDF(){
     const isSchool=currentView==='school'||currentView==='lowSchools'||currentView==='highSchools';
     const groupField=(currentView==='markaz'||currentView==='lowMarkaz'||currentView==='highMarkaz'||currentView==='top10markaz'||currentView==='last10markaz')?'markaz':currentView==='tehsil'?'tehsil':isSchool?'school':'wing';
     const groupLabel=groupField==='markaz'?'MARKAZ-WISE':groupField==='tehsil'?'TEHSIL-WISE':isSchool?'SCHOOL-WISE':'WING-WISE';
-    let dataRows=isSchool?list.map(r=>({...r,name:r.school,remainingBoys:r.male-r.maleTarget,remainingGirls:r.female-r.femaleTarget,remainingTotal:r.total-r.totalTarget,achievement:Number(r.achievement)||0})):aggregate(list,groupField).sort((a,b)=>b.achievement-a.achievement); dataRows.sort((a,b)=>Number(b.achievement||0)-Number(a.achievement||0));
+    let dataRows=isSchool?list.map(r=>({...r,name:r.school,remainingBoys:r.maleTarget-r.male,remainingGirls:r.femaleTarget-r.female,remainingTotal:r.totalTarget-r.total,achievement:Number(r.achievement)||0})):aggregate(list,groupField).sort((a,b)=>b.achievement-a.achievement); dataRows.sort((a,b)=>Number(b.achievement||0)-Number(a.achievement||0));
     const pdfSchoolLimit=Number(document.getElementById('schoolLimit')?.value||0);
     if(currentView==='top10markaz') dataRows=dataRows.slice(0,10);
     if(currentView==='last10markaz') dataRows=dataRows.slice(-10);
@@ -309,11 +309,11 @@ function exportPDF(){
     const doc=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'});
     const W=842,H=595,M=28,C=W-2*M,navy=[25,50,88],light=[244,247,250],line=[185,195,208],green=[31,130,86],red=[190,48,48],yellow=[226,177,35],textc=[45,55,68],muted=[92,105,122];
     const fmt=v=>Number(v||0).toLocaleString('en-US');
-    const ach=sum.totalTarget?sum.total/sum.totalTarget*100:0,remaining=sum.total-sum.totalTarget;
+    const ach=sum.totalTarget?sum.total/sum.totalTarget*100:0,remaining=sum.totalTarget-sum.total;
     const addNo=true; const headers=isSchool?['No.','School','Boys Enr.','Target Boys','Remaining Boys','Girls Enr.','Target Girls','Remaining Girls','Total Enr.','Total Target','Remaining Total','2026 Target Achieved']:['No.',groupField==='markaz'?'Markaz':groupField==='tehsil'?'Tehsil':'Wing','Schools','Boys Enr.','Target Boys','Remaining Boys','Girls Enr.','Target Girls','Remaining Girls','Total Enr.','Total Target','Remaining Total','Achievement'];
     const widthParts=addNo?(isSchool?[0.035,0.195,0.078,0.078,0.082,0.078,0.078,0.082,0.078,0.082,0.078,0.056]:[0.035,0.16,0.05,0.07,0.07,0.075,0.07,0.07,0.075,0.07,0.075,0.08,0.06]):(groupField==='tehsil'?[0.19,0.055,0.075,0.075,0.08,0.075,0.075,0.08,0.075,0.08,0.08,0.06]:[0.19,0.055,0.075,0.075,0.08,0.075,0.075,0.08,0.075,0.08,0.08,0.06]);
     const widthSum=widthParts.reduce((a,b)=>a+b,0); const widths=widthParts.map(v=>v/widthSum*C); const tableW=C;
-    const totalCells=isSchool?[sum.male,sum.maleTarget,sum.male-sum.maleTarget,sum.female,sum.femaleTarget,sum.female-sum.femaleTarget,sum.total,sum.totalTarget,remaining,ach.toFixed(1)+'%']:[sum.schools,sum.male,sum.maleTarget,sum.male-sum.maleTarget,sum.female,sum.femaleTarget,sum.female-sum.femaleTarget,sum.total,sum.totalTarget,remaining,ach.toFixed(1)+'%'];
+    const totalCells=isSchool?[sum.male,sum.maleTarget,sum.maleTarget-sum.male,sum.female,sum.femaleTarget,sum.femaleTarget-sum.female,sum.total,sum.totalTarget,remaining,ach.toFixed(1)+'%']:[sum.schools,sum.male,sum.maleTarget,sum.maleTarget-sum.male,sum.female,sum.femaleTarget,sum.femaleTarget-sum.female,sum.total,sum.totalTarget,remaining,ach.toFixed(1)+'%'];
     const footer=page=>{doc.setDrawColor(...line);doc.setLineWidth(.7);doc.line(M,H-25,W-M,H-25);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);doc.text('Dashboard developed by M.Sajid AEO Markaz Amli Moti (W)',W/2,H-12,{align:'center'});doc.text('Page '+page,M,H-12);};
     const getVal=id=>{const e=document.getElementById(id);return e?String(e.value||e.options?.[e.selectedIndex]?.text||'').trim():''};
     const unique=(arr)=>[...new Set(arr.filter(x=>x&&x!=='All'))];
@@ -340,9 +340,9 @@ function exportPDF(){
       doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(...green);doc.text('Green = On Target',W-M-105,70,{align:'right'});doc.setTextColor(...red);doc.text('Red = Target Not Achieved',W-M,70,{align:'right'});
     };
     const drawCards=()=>{
-      const cards=[['Schools',sum.schools],['Boys Enrollment',sum.male],['Target Boys',sum.maleTarget],['Remaining Boys',sum.male-sum.maleTarget],['Girls Enrollment',sum.female],['Target Girls',sum.femaleTarget],['Remaining Girls',sum.female-sum.femaleTarget],['Remaining Total Target',remaining]];
+      const cards=[['Schools',sum.schools],['Boys Enrollment',sum.male],['Target Boys',sum.maleTarget],['Remaining Boys',sum.maleTarget-sum.male],['Girls Enrollment',sum.female],['Target Girls',sum.femaleTarget],['Remaining Girls',sum.femaleTarget-sum.female],['Remaining Total Target',remaining]];
       const gap=9,cw=(C-gap*7)/8,cy=88,ch=50;
-      cards.forEach((q,i)=>{const x=M+i*(cw+gap),v=Number(q[1]);doc.setFillColor(...light);doc.setDrawColor(...line);doc.setLineWidth(.8);doc.roundedRect(x,cy,cw,ch,4,4,'FD');doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);doc.text(q[0],x+cw/2,cy+16,{align:'center',maxWidth:cw-8});doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...(q[0].includes('Remaining')?(v<0?red:green):navy));doc.text(fmt(v),x+cw/2,cy+37,{align:'center'});});
+      cards.forEach((q,i)=>{const x=M+i*(cw+gap),v=Number(q[1]);doc.setFillColor(...light);doc.setDrawColor(...line);doc.setLineWidth(.8);doc.roundedRect(x,cy,cw,ch,4,4,'FD');doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);doc.text(q[0],x+cw/2,cy+16,{align:'center',maxWidth:cw-8});doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...(q[0].includes('Remaining')?(v>0?red:green):navy));doc.text(fmt(v),x+cw/2,cy+37,{align:'center'});});
     };
     const drawTableHeading=(y)=>{
       y+=4;doc.setFillColor(...navy);doc.setDrawColor(...navy);doc.setLineWidth(.8);doc.rect(M,y,tableW,25,'FD');doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(255,255,255);let x=M;
@@ -355,13 +355,13 @@ function exportPDF(){
     let currentRowH=20;
     const baseRowH=isSchool?20:22;
     const drawRow=(r,i)=>{
-      const vals=isSchool?[i+1,r.name??r.school??'',r.male,r.maleTarget,r.remainingBoys??(r.male-r.maleTarget),r.female,r.femaleTarget,r.remainingGirls??(r.female-r.femaleTarget),r.total,r.totalTarget,r.remainingTotal??(r.total-r.totalTarget),(Number(r.achievement)||0).toFixed(1)+'%']:addNo?[i+1,r.name??r.markaz??'',r.schools??1,r.male,r.maleTarget,r.remainingBoys??(r.male-r.maleTarget),r.female,r.femaleTarget,r.remainingGirls??(r.female-r.femaleTarget),r.total,r.totalTarget,r.remainingTotal??(r.total-r.totalTarget),(Number(r.achievement)||0).toFixed(1)+'%']:[r.name??r.school??'',r.schools??1,r.male,r.maleTarget,r.remainingBoys??(r.male-r.maleTarget),r.female,r.femaleTarget,r.remainingGirls??(r.female-r.femaleTarget),r.total,r.totalTarget,r.remainingTotal??(r.total-r.totalTarget),(Number(r.achievement)||0).toFixed(1)+'%'];
+      const vals=isSchool?[i+1,r.name??r.school??'',r.male,r.maleTarget,r.remainingBoys??(r.maleTarget-r.male),r.female,r.femaleTarget,r.remainingGirls??(r.femaleTarget-r.female),r.total,r.totalTarget,r.remainingTotal??(r.totalTarget-r.total),(Number(r.achievement)||0).toFixed(1)+'%']:addNo?[i+1,r.name??r.markaz??'',r.schools??1,r.male,r.maleTarget,r.remainingBoys??(r.maleTarget-r.male),r.female,r.femaleTarget,r.remainingGirls??(r.femaleTarget-r.female),r.total,r.totalTarget,r.remainingTotal??(r.totalTarget-r.total),(Number(r.achievement)||0).toFixed(1)+'%']:[r.name??r.school??'',r.schools??1,r.male,r.maleTarget,r.remainingBoys??(r.maleTarget-r.male),r.female,r.femaleTarget,r.remainingGirls??(r.femaleTarget-r.female),r.total,r.totalTarget,r.remainingTotal??(r.totalTarget-r.total),(Number(r.achievement)||0).toFixed(1)+'%'];
       doc.setFont('helvetica','normal');doc.setFontSize(isSchool?7:6.7);
       const nameLines=doc.splitTextToSize(String(vals[1]??vals[0]??''),Math.max(30,widths[isSchool?1:1]-8));
       const rowH=Math.max(baseRowH,Math.min(34,8+nameLines.length*8));
       if(y+rowH>H-48){footer(page);doc.addPage();page++;drawTop();y=drawTableHeading(96);}
       doc.setFillColor(...(i%2?[255,255,255]:[247,249,252]));doc.setDrawColor(...line);doc.setLineWidth(.6);doc.rect(M,y,tableW,rowH,'FD');
-      let x=M;vals.forEach((v,k)=>{const h=headers[k],n=Number(v);doc.setFont('helvetica',k===headers.length-1?'bold':'normal');doc.setFontSize(isSchool?7:6.7);doc.setTextColor(...(h.includes('Remaining')?(n<0?red:green):k===headers.length-1?((Number(r.achievement)||0)>=100?green:red):textc));const txt=String(k===0?v:typeof v==='number'?fmt(v):v);const lines=k===1?doc.splitTextToSize(txt,Math.max(30,widths[k]-8)):txt;const isName=(k===1)||(k===0&&!addNo);const tx=isName?x+5:x+widths[k]/2;const ty=lines.length>1?y+10:y+rowH/2+2.5;doc.text(lines,tx,ty,{align:isName?'left':'center',maxWidth:widths[k]-7,lineHeightFactor:1.05});x+=widths[k];});
+      let x=M;vals.forEach((v,k)=>{const h=headers[k],n=Number(v);doc.setFont('helvetica',k===headers.length-1?'bold':'normal');doc.setFontSize(isSchool?7:6.7);doc.setTextColor(...(h.includes('Remaining')?(n>0?red:green):k===headers.length-1?((Number(r.achievement)||0)>=100?green:red):textc));const txt=String(k===0?v:typeof v==='number'?fmt(v):v);const lines=k===1?doc.splitTextToSize(txt,Math.max(30,widths[k]-8)):txt;const isName=(k===1)||(k===0&&!addNo);const tx=isName?x+5:x+widths[k]/2;const ty=lines.length>1?y+10:y+rowH/2+2.5;doc.text(lines,tx,ty,{align:isName?'left':'center',maxWidth:widths[k]-7,lineHeightFactor:1.05});x+=widths[k];});
       x=M;headers.forEach((h,k)=>{doc.setDrawColor(...line);doc.setLineWidth(.45);doc.rect(x,y,widths[k],rowH,'S');x+=widths[k];});
       y+=rowH;
     };
@@ -373,8 +373,8 @@ function exportPDF(){
     doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(...navy);
     const totalsByHeader={
       'schools':sum.schools,
-      'boys enr.':sum.male,'target boys':sum.maleTarget,'remaining boys':sum.male-sum.maleTarget,
-      'girls enr.':sum.female,'target girls':sum.femaleTarget,'remaining girls':sum.female-sum.femaleTarget,
+      'boys enr.':sum.male,'target boys':sum.maleTarget,'remaining boys':sum.maleTarget-sum.male,
+      'girls enr.':sum.female,'target girls':sum.femaleTarget,'remaining girls':sum.femaleTarget-sum.female,
       'total enr.':sum.total,'total target':sum.totalTarget,'remaining total':remaining,'2026 target achieved':ach.toFixed(1)+'%'
     };
     const labelCols=(isSchool||addNo)?2:1;
@@ -385,7 +385,7 @@ function exportPDF(){
     for(let col=labelCols;col<headers.length;col++){
       const key=String(headers[col]||'').trim().toLowerCase();
       const v=Object.prototype.hasOwnProperty.call(totalsByHeader,key)?totalsByHeader[key]:'';
-      if(key.includes('remaining'))doc.setTextColor(...(Number(v)<0?red:green));
+      if(key.includes('remaining'))doc.setTextColor(...(Number(v)>0?red:green));
       else if(key==='achievement')doc.setTextColor(...green);
       else doc.setTextColor(...navy);
       doc.text(String(typeof v==='number'?fmt(v):v),x+widths[col]/2,y+14,{align:'center',maxWidth:widths[col]-3});
