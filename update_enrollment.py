@@ -506,6 +506,10 @@ def main():
 
         shutil.copy2(temp, archive)
         shutil.copy2(temp, final)
+        # Keep only the 10 newest dated archives so data/ does not grow forever.
+        dated = sorted(out_dir.glob("Okara_Latest_Enrollment_Gender_2*.xlsx"))
+        for old_file in dated[:-10]:
+            old_file.unlink(missing_ok=True)
         # Lightweight browser feed: avoids downloading/parsing XLSX in the dashboard.
         json_final.write_text(json.dumps(school_df.to_dict(orient="records"), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         js_final = out_dir / "live-data.js"
