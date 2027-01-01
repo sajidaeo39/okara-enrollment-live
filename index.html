@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Okara Gender Target vs Latest Enrollment</title>
+<title>Okara Enrollment Live | Sajid The Educational Helper</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>window.__dashboardBoot={started:Date.now()};</script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -127,9 +127,23 @@ td:first-child{font-weight:500}
   th:nth-child(2),td:nth-child(2){min-width:125px}
 }
 </style>
-</head>
+<style id="ste-premium-v1">
+header{background:linear-gradient(120deg,#0b4f3a,#0e6b4f)!important;color:#fff!important;border-bottom:3px solid #f6b352!important;box-shadow:0 8px 24px -12px rgba(11,79,58,.55)!important;padding:14px 0 12px!important}
+.ste-brand{display:block;text-align:center;font-size:15px;font-weight:800;letter-spacing:2.5px;color:#f6b352;text-transform:uppercase;margin:0 0 4px}
+.ste-brand a{color:#f6b352;text-decoration:none}
+header h1,header .dashboard-title{color:#fff!important;background:transparent!important;font-size:24px!important}
+header p,header .byline{color:#e8f3ee!important;font-size:12px!important}
+#headerLatest{color:#cfe6da!important}
+#dashboardDisclaimer{background:rgba(255,255,255,.10)!important;border-color:rgba(246,179,82,.45)!important;color:#e8f3ee!important}
+body{background:linear-gradient(180deg,#f2f7f4,#ffffff 320px)!important}
+.ste-footer{background:linear-gradient(120deg,#0b4f3a,#0e6b4f);color:#e8f3ee;text-align:center;padding:16px 12px;margin-top:18px;border-top:3px solid #f6b352}
+.ste-footer .ste-fname{color:#f6b352;font-weight:800;letter-spacing:1.5px;font-size:15px}
+.ste-footer a{color:#f6b352;text-decoration:none}
+.ste-footer .ste-fsmall{font-size:12px;margin-top:4px;color:#cfe6da}
+@media(max-width:640px){header h1,header .dashboard-title{font-size:19px!important}.ste-brand{font-size:12px;letter-spacing:1.6px}}
+</style></head>
 <body><div id="bootError" style="display:none;position:fixed;z-index:99999;left:12px;right:12px;top:12px;background:#fff3cd;border:1px solid #ffca2c;border-radius:8px;padding:10px;font:14px Arial;color:#664d03">Dashboard loading error. <button onclick="location.reload()">Refresh</button></div>
-<header><div class="wrap"><h1 class="dashboard-title">Gender wise Latest Enrollment District Okara</h1><p>Dashboard developed by M.Sajid AEO Markaz Amli Moti (W)</p><div id="headerLatest" style="margin-top:4px;font-size:12px;font-weight:600;color:#52657a">Latest SIS report: Loading…</div>
+<header><div class="wrap"><span class="ste-brand"><a href="https://sajidaeo39.github.io/The-Educational-Helper/" target="_blank" rel="noopener">Sajid The Educational Helper</a></span><h1 class="dashboard-title">Gender wise Latest Enrollment District Okara</h1><p>Created by M. Sajid, AEO Markaz Amli Moti (W) — Sajid The Educational Helper</p><div id="headerLatest" style="margin-top:4px;font-size:12px;font-weight:600;color:#52657a">Latest SIS report: Loading…</div>
 <div id="dashboardDisclaimer" style="max-width:1000px;margin:7px auto 0;padding:6px 12px;border:1px solid #e1e7ef;border-radius:8px;background:#f8fafc;color:#52657a;font-size:11px;line-height:1.45;text-align:center">Disclaimer: This dashboard is for informational and monitoring purposes only. Please verify the displayed data through the official SIS portal before making any official decision.</div></div></header>
 <div class="wrap">
 
@@ -314,7 +328,7 @@ function exportPDF(){
     const widthParts=addNo?(isSchool?[0.035,0.195,0.078,0.078,0.082,0.078,0.078,0.082,0.078,0.082,0.078,0.056]:[0.035,0.16,0.05,0.07,0.07,0.075,0.07,0.07,0.075,0.07,0.075,0.08,0.06]):(groupField==='tehsil'?[0.19,0.055,0.075,0.075,0.08,0.075,0.075,0.08,0.075,0.08,0.08,0.06]:[0.19,0.055,0.075,0.075,0.08,0.075,0.075,0.08,0.075,0.08,0.08,0.06]);
     const widthSum=widthParts.reduce((a,b)=>a+b,0); const widths=widthParts.map(v=>v/widthSum*C); const tableW=C;
     const totalCells=isSchool?[sum.male,sum.maleTarget,sum.maleTarget-sum.male,sum.female,sum.femaleTarget,sum.femaleTarget-sum.female,sum.total,sum.totalTarget,remaining,ach.toFixed(1)+'%']:[sum.schools,sum.male,sum.maleTarget,sum.maleTarget-sum.male,sum.female,sum.femaleTarget,sum.femaleTarget-sum.female,sum.total,sum.totalTarget,remaining,ach.toFixed(1)+'%'];
-    const footer=page=>{doc.setDrawColor(...line);doc.setLineWidth(.7);doc.line(M,H-25,W-M,H-25);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);doc.text('Dashboard developed by M.Sajid AEO Markaz Amli Moti (W)',W/2,H-12,{align:'center'});doc.text('Page '+page,M,H-12);};
+    const footer=page=>{doc.setDrawColor(...line);doc.setLineWidth(.7);doc.line(M,H-25,W-M,H-25);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);doc.text('Created by M. Sajid, AEO Markaz Amli Moti (W) — Sajid The Educational Helper',W/2,H-12,{align:'center'});doc.text('Page '+page,M,H-12);};
     const getVal=id=>{const e=document.getElementById(id);return e?String(e.value||e.options?.[e.selectedIndex]?.text||'').trim():''};
     const unique=(arr)=>[...new Set(arr.filter(x=>x&&x!=='All'))];
     const contextTitle=()=>{
@@ -438,4 +452,4 @@ async function loadLiveData(){
 loadLiveData();
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentView=b.dataset.view;render()}));
 ['search','tehsilFilter','wingFilter','markazFilter','schoolLimit'].forEach(id=>document.getElementById(id).addEventListener('input',render));document.getElementById('downloadExcel').onclick=exportRows;document.getElementById('downloadPDF').onclick=exportPDF;
-</script></body></html>
+</script><footer class="ste-footer"><div class="ste-fname"><a href="https://sajidaeo39.github.io/The-Educational-Helper/" target="_blank" rel="noopener">Sajid The Educational Helper</a></div><div class="ste-fsmall">Created by M. Sajid, AEO Markaz Amli Moti (W) &middot; Everything for your school, in one place.</div><div class="ste-fsmall">&copy; 2027 Sajid The Educational Helper</div></footer></body></html>
