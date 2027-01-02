@@ -155,9 +155,24 @@ th:nth-child(5),td:nth-child(5){width:9%!important}
 th:nth-child(6),td:nth-child(6){width:6%!important}
 }
 </style>
+<style id="eh-header-standard-2jan">
+.eh-brandbar{background:linear-gradient(120deg,#062f23 0%,#0b4f3a 48%,#0e6b4f 100%)!important;color:#fff!important;text-align:left!important;padding:13px max(16px,calc((100% - 1360px)/2 + 32px))!important;box-sizing:border-box!important;border-bottom:4px solid #f6b352!important;box-shadow:0 16px 36px -16px rgba(6,47,35,.65)!important}
+.eh-brandbar a.eh-brand{display:flex!important;align-items:center!important;gap:13px!important;min-height:52px!important;text-decoration:none!important;color:#fff!important;position:relative!important;width:fit-content!important;max-width:100%!important}
+.eh-brand-mark{width:48px!important;height:48px!important;border-radius:13px!important;flex:none!important;background:linear-gradient(135deg,#f6b352,#d97706)!important;color:#3a2400!important;display:grid!important;place-items:center!important;box-shadow:0 10px 24px -8px rgba(246,179,82,.8)!important}
+.eh-brand-mark svg{width:29px!important;height:29px!important;display:block!important}
+.eh-brand-text{display:block!important;min-width:0!important}
+.eh-brand-name{display:block!important;font-size:clamp(1.3rem,2.1vw,1.65rem)!important;font-weight:900!important;letter-spacing:-.025em!important;line-height:1.05!important;color:#f6b352!important;text-shadow:0 2px 14px rgba(0,0,0,.35)!important;margin:0!important}
+.eh-brandbar .eh-tagline{display:block!important;color:#f6b352!important;font-weight:700!important;font-size:.82rem!important;margin-top:2px!important;white-space:nowrap!important}
+.eh-brand-sub{display:block!important;font-size:.9rem!important;margin-top:2px!important;color:#eaf7f0!important;font-weight:600!important;letter-spacing:.01em!important}
+.eh-brandbar a.eh-brand::after{content:""!important;position:absolute!important;left:61px!important;right:0!important;bottom:-5px!important;height:3px!important;background:linear-gradient(90deg,#f6b352,rgba(246,179,82,0))!important}
+@media(min-width:1024px){.eh-brandbar{padding-top:16px!important;padding-bottom:16px!important}.eh-brandbar a.eh-brand{gap:15px!important;min-height:58px!important}.eh-brand-mark{width:56px!important;height:56px!important;border-radius:15px!important}.eh-brand-mark svg{width:34px!important;height:34px!important}.eh-brand-name{font-size:1.9rem!important;line-height:1.08!important}.eh-brandbar .eh-tagline{font-size:.95rem!important;letter-spacing:.01em!important}.eh-brand-sub{font-size:.92rem!important;margin-top:3px!important}.eh-brandbar a.eh-brand::after{left:71px!important}}
+@media(max-width:760px){.eh-brandbar{padding:14px 16px!important}.eh-brandbar a.eh-brand{gap:11px!important;min-height:52px!important}.eh-brand-mark{width:46px!important;height:46px!important;border-radius:13px!important}.eh-brand-mark svg{width:28px!important;height:28px!important}.eh-brand-name{font-size:clamp(1.05rem,5.4vw,1.28rem)!important;line-height:1.1!important;white-space:nowrap!important}.eh-brandbar .eh-tagline{font-size:clamp(.58rem,3.05vw,.74rem)!important;letter-spacing:0!important}.eh-brand-sub{font-size:.82rem!important;margin-top:3px!important;white-space:nowrap!important}.eh-brandbar a.eh-brand::after{left:57px!important}}
+@media print{.eh-brandbar{display:none!important}}
+</style>
 </head>
 <body><div id="bootError" style="display:none;position:fixed;z-index:99999;left:12px;right:12px;top:12px;background:#fff3cd;border:1px solid #ffca2c;border-radius:8px;padding:10px;font:14px Arial;color:#664d03">Dashboard loading error. <button onclick="location.reload()">Refresh</button></div>
-<header><div class="wrap"><span class="ste-brand"><a href="https://sajidaeo39.github.io/The-Educational-Helper/" target="_blank" rel="noopener">Sajid The Educational Helper</a></span><h1 class="dashboard-title">Gender wise Latest Enrollment District Okara</h1><p>Created by M. Sajid, AEO Markaz Amli Moti (W) — Sajid The Educational Helper</p><div id="headerLatest" style="margin-top:4px;font-size:12px;font-weight:600;color:#52657a">Latest SIS report: Loading…</div>
+<div class="eh-brandbar"><a class="eh-brand" href="https://www.theeducationalhelper.com/" aria-label="Sajid | The Educational Helper — home"><span class="eh-brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 12 4 24l28 12 22-9.4V44h6V24z" fill="currentColor"/><path d="M16 33v11c0 5 32 5 32 0V33L32 40z" fill="#f0b26b"/></svg></span><span class="eh-brand-text"><span class="eh-brand-name">Sajid | The Educational Helper</span><span class="eh-tagline">Empowering Education Through Technology</span><span class="eh-brand-sub">Everything for your school, in one place.</span></span></a></div>
+<header><div class="wrap"><h1 class="dashboard-title">Gender wise Latest Enrollment District Okara</h1><p>Created by M. Sajid, AEO Markaz Amli Moti (W) — Sajid | The Educational Helper</p><div id="headerLatest" style="margin-top:4px;font-size:12px;font-weight:600;color:#52657a">Latest SIS report: Loading…</div>
 <div id="dashboardDisclaimer" style="max-width:1000px;margin:7px auto 0;padding:6px 12px;border:1px solid #e1e7ef;border-radius:8px;background:#f8fafc;color:#52657a;font-size:11px;line-height:1.45;text-align:center">Disclaimer: This dashboard is for informational and monitoring purposes only. Please verify the displayed data through the official SIS portal before making any official decision.</div></div></header>
 <div class="wrap">
 
@@ -342,7 +357,7 @@ function exportPDF(){
     const widthParts=addNo?(isSchool?[0.035,0.195,0.078,0.078,0.082,0.078,0.078,0.082,0.078,0.082,0.078,0.056]:[0.035,0.16,0.05,0.07,0.07,0.075,0.07,0.07,0.075,0.07,0.075,0.08,0.06]):(groupField==='tehsil'?[0.19,0.055,0.075,0.075,0.08,0.075,0.075,0.08,0.075,0.08,0.08,0.06]:[0.19,0.055,0.075,0.075,0.08,0.075,0.075,0.08,0.075,0.08,0.08,0.06]);
     const widthSum=widthParts.reduce((a,b)=>a+b,0); const widths=widthParts.map(v=>v/widthSum*C); const tableW=C;
     const totalCells=isSchool?[sum.male,sum.maleTarget,sum.maleTarget-sum.male,sum.female,sum.femaleTarget,sum.femaleTarget-sum.female,sum.total,sum.totalTarget,remaining,ach.toFixed(1)+'%']:[sum.schools,sum.male,sum.maleTarget,sum.maleTarget-sum.male,sum.female,sum.femaleTarget,sum.femaleTarget-sum.female,sum.total,sum.totalTarget,remaining,ach.toFixed(1)+'%'];
-    const footer=page=>{doc.setDrawColor(...line);doc.setLineWidth(.7);doc.line(M,H-25,W-M,H-25);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);doc.text('Created by M. Sajid, AEO Markaz Amli Moti (W) — Sajid The Educational Helper',W/2,H-12,{align:'center'});doc.text('Page '+page,M,H-12);};
+    const footer=page=>{doc.setDrawColor(...line);doc.setLineWidth(.7);doc.line(M,H-25,W-M,H-25);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);doc.text('Created by M. Sajid, AEO Markaz Amli Moti (W) — Sajid | The Educational Helper',W/2,H-12,{align:'center'});doc.text('Page '+page,M,H-12);};
     const getVal=id=>{const e=document.getElementById(id);return e?String(e.value||e.options?.[e.selectedIndex]?.text||'').trim():''};
     const unique=(arr)=>[...new Set(arr.filter(x=>x&&x!=='All'))];
     const contextTitle=()=>{
@@ -476,5 +491,5 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{doc
 <a href="https://www.youtube.com/@SajidEducationalhelper" target="_blank" rel="noopener" style="color:#0b4f3a;background:#f6b352;font-weight:700;text-decoration:none;padding:7px 16px;border-radius:999px">YouTube Channel</a>
 <a href="https://whatsapp.com/channel/0029VaoMfR3C6ZvYxRXWod3G" target="_blank" rel="noopener" style="color:#fff;background:#128c4a;font-weight:700;text-decoration:none;padding:7px 16px;border-radius:999px">WhatsApp Channel</a>
 </div>
-<div style="margin-top:14px;opacity:.9">&copy; <span class="eh-year">2027</span> Sajid The Educational Helper</div>
+<div style="margin-top:14px;opacity:.9">&copy; <span class="eh-year">2027</span> Sajid | The Educational Helper</div>
 </div></footer><script>document.querySelectorAll(".eh-year").forEach(function(e){e.textContent=new Date().getFullYear();});</script></body></html>
